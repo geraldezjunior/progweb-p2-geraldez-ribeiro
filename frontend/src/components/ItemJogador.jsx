@@ -1,18 +1,33 @@
-// Uma linha da tabela. Só lê o jogador; para remover, avisa o pai (onRemover).
-export default function ItemJogador({ jogador, onRemover }) {
+import { Link } from 'react-router';
+import BotoesItem from './BotoesItem.jsx';
+
+// REL_HEURISTICA, problema 5: com personagens, o Remover já nasce desabilitado e explicado,
+// com um link para a lista deles. A regra aparece antes do clique, não depois.
+export default function ItemJogador({ jogador, total, ocupado, removendo, onEditar, onRemover }) {
   return (
     <tr>
       <td>{jogador.nome}</td>
       <td>{jogador.nick}</td>
-      <td className="text-end">
-        <button
-          type="button"
-          className="btn btn-sm btn-outline-danger"
-          onClick={() => onRemover(jogador)}
+      <td>
+        <Link
+          to={`/personagens?jogadorId=${jogador.id}`}
+          aria-label={`Ver personagens de ${jogador.nome} (${total})`}
         >
-          Remover
-          <span className="visually-hidden"> {jogador.nome}</span>
-        </button>
+          {total === 1 ? '1 personagem' : `${total} personagens`}
+        </Link>
+      </td>
+      <td className="text-end">
+        <BotoesItem
+          nome={`jogador ${jogador.nome}`}
+          ocupado={ocupado}
+          removendo={removendo}
+          bloqueado={total > 0}
+          onEditar={() => onEditar(jogador)}
+          onRemover={() => onRemover(jogador)}
+        />
+        {total > 0 && (
+          <div className="form-text">Para remover, apague antes os personagens.</div>
+        )}
       </td>
     </tr>
   );

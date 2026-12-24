@@ -5,3 +5,22 @@
   outline: 3px solid #21295c;
   outline-offset: 2px;
 }
+
+/* O aviso acompanha a rolagem: no celular o botão fica longe do topo. */
+.aviso {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 10;
+}
+
+/* Rota atual e foco visíveis sobre o fundo azul do cabeçalho. */
+header .nav-link {
+  color: #fff;
+}
+header .nav-pills .nav-link.active {
+  background: #fff;
+  color: #0a58ca;
+}
+header :focus-visible {
+  outline-color: #fff;
+}

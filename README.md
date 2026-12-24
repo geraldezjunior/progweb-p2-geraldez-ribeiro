@@ -7,12 +7,12 @@ Aplicação de página única em React (Vite) para grupos de RPG: cadastro dos *
 
 ## Links
 
-| O quê | Endereço |
-|---|---|
-| Aplicação publicada | A PREENCHER (Vercel) |
-| API publicada | A PREENCHER (Render) |
-| Repositório do Projeto 1 (API) | https://github.com/geraldezjunior/progweb-p1-geraldez-ribeiro |
-| Protótipo navegável no Figma | https://www.figma.com/proto/qohLOrQ91VJvT1Y5nSnht3/Projeto-de-Web?node-id=0-1&t=IruEBqblVvAenaLa-1 |
+| O quê                          | Endereço                                                                                           |
+| ------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Aplicação publicada            | https://progweb-p2-geraldez-ribeiro.vercel.app                                                     |
+| API publicada                  | https://progweb-p1-geraldez-ribeiro.onrender.com/jogadores                                         |
+| Repositório do Projeto 1 (API) | https://github.com/geraldezjunior/progweb-p1-geraldez-ribeiro                                      |
+| Protótipo navegável no Figma   | https://www.figma.com/proto/qohLOrQ91VJvT1Y5nSnht3/Projeto-de-Web?node-id=0-1&t=IruEBqblVvAenaLa-1 |
 
 A API usa o plano grátis do Render: depois de 15 minutos sem acesso ela dorme e leva cerca de um
 minuto para acordar, e o banco volta aos dados de exemplo a cada reinício.
@@ -38,13 +38,13 @@ O endereço da API vem da variável `VITE_API_URL`; sem ela, vale `http://localh
 
 ## Rotas
 
-| Rota | Tela |
-|---|---|
-| `/` | Vai para `/jogadores` |
-| `/jogadores` | Listar, cadastrar, editar e remover jogadores |
-| `/personagens` | Listar, cadastrar, editar e remover personagens |
+| Rota                       | Tela                                                |
+| -------------------------- | --------------------------------------------------- |
+| `/`                        | Vai para `/jogadores`                               |
+| `/jogadores`               | Listar, cadastrar, editar e remover jogadores       |
+| `/personagens`             | Listar, cadastrar, editar e remover personagens     |
 | `/personagens?jogadorId=1` | A mesma tela, só com os personagens daquele jogador |
-| qualquer outra | Página não encontrada |
+| qualquer outra             | Página não encontrada                               |
 
 ## Organização do código
 
@@ -60,11 +60,11 @@ vazio e sucesso. As mensagens de regra da API, como "Nick já está em uso", apa
 
 ## Os três problemas do REL_HEURISTICA.md
 
-| Problema | Antes (Projeto 1) | Depois (Projeto 2) | Onde está |
-|---|---|---|---|
-| 3: sem aviso ao salvar ou remover (heurística 1) | Em rede lenta a tela parecia travada e dava para clicar duas vezes em Remover | O botão muda para "Salvando…" ou "Removendo…" e os botões ficam desabilitados até a resposta | `BotoesFormulario`, `BotoesItem` |
-| 4: Nível e Nick aceitavam valores inválidos (heurística 5) | O erro só aparecia depois do envio, vindo da API | O erro aparece embaixo do campo quando ele perde o foco, e o formulário inválido não é enviado | `jogadorRegras.js`, `personagemRegras.js`, `Campo` |
-| 5: pedia confirmação e depois recusava a remoção (heurística 5) | A regra só aparecia depois de confirmar | Com personagens, o Remover já vem desabilitado, com a explicação e um link para a lista deles | `ItemJogador` |
+| Problema                                                        | Antes (Projeto 1)                                                             | Depois (Projeto 2)                                                                             | Onde está                                          |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| 3: sem aviso ao salvar ou remover (heurística 1)                | Em rede lenta a tela parecia travada e dava para clicar duas vezes em Remover | O botão muda para "Salvando…" ou "Removendo…" e os botões ficam desabilitados até a resposta   | `BotoesFormulario`, `BotoesItem`                   |
+| 4: Nível e Nick aceitavam valores inválidos (heurística 5)      | O erro só aparecia depois do envio, vindo da API                              | O erro aparece embaixo do campo quando ele perde o foco, e o formulário inválido não é enviado | `jogadorRegras.js`, `personagemRegras.js`, `Campo` |
+| 5: pedia confirmação e depois recusava a remoção (heurística 5) | A regra só aparecia depois de confirmar                                       | Com personagens, o Remover já vem desabilitado, com a explicação e um link para a lista deles  | `ItemJogador`                                      |
 
 Telas do Projeto 1, antes da mudança:
 

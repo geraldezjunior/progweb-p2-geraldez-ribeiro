@@ -66,6 +66,12 @@ vazio e sucesso. As mensagens de regra da API, como "Nick já está em uso", apa
 | 4: Nível e Nick aceitavam valores inválidos (heurística 5) | O erro só aparecia depois do envio, vindo da API | O erro aparece embaixo do campo quando ele perde o foco, e o formulário inválido não é enviado | `jogadorRegras.js`, `personagemRegras.js`, `Campo` |
 | 5: pedia confirmação e depois recusava a remoção (heurística 5) | A regra só aparecia depois de confirmar | Com personagens, o Remover já vem desabilitado, com a explicação e um link para a lista deles | `ItemJogador` |
 
+Telas do Projeto 1, antes da mudança:
+
+- Problema 3: ![Nenhum aviso enquanto remove](docs/antes/problema-3.png)
+- Problema 4: ![Nível 200 enviado](docs/antes/problema-4.png)
+- Problema 5: ![Pede confirmação e depois recusa](docs/antes/problema-5.png)
+
 O protótipo e o teste com uma pessoa estão no [PROTOTIPO.md](PROTOTIPO.md).
 
 ## Deploy
